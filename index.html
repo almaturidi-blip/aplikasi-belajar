@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ruang Belajar Bahasa Arab — aplikasi belajar mandiri Bahasa Arab untuk siswa Kelas XI dan XII: materi lengkap, contoh soal bertahap, bank soal, evaluasi otomatis, dan progres tersimpan di perangkat.">
+<title>Ruang Belajar Bahasa Arab — Belajar Mandiri Kelas XI & XII</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e7a5f'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='serif'%3Eع%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* ============ Dasar ============ */
+:root{
+  --bg:#f4f1e9; --panel:#fffdf8; --panel-2:#fbf8f0; --ink:#22302a; --muted:#5c6a61;
+  --line:#e3dccb; --green:#0e7a5f; --green-d:#0a5744; --green-l:#e1f1ea;
+  --amber:#c07f16; --amber-l:#fbf0d8; --red:#b34237; --red-l:#fbe6e3;
+  --radius:14px; --shadow:0 2px 10px rgba(34,48,42,.08);
+  --font-body:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-arab:'Noto Naskh Arabic','Amiri','Scheherazade New','Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.65;min-height:100vh}
+.ar{font-family:var(--font-arab);direction:rtl;unicode-bidi:isolate;display:inline-block;font-size:1.32em;line-height:2;color:#14362c}
+.ar.block{display:block;margin:.35rem 0;padding:.55rem .8rem;background:var(--green-l);border-radius:10px;text-align:right}
+a{color:var(--green-d)}
+button{font-family:inherit;cursor:pointer}
+img{max-width:100%}
+.container{max-width:1060px;margin:0 auto;padding:0 18px}
+
+/* ============ Header & Navigasi ============ */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:10px 0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff}
+.brand-mark svg{width:24px;height:24px}
+.brand h1{font-size:1.02rem;font-weight:800;line-height:1.25}
+.brand p{font-size:.74rem;color:var(--muted)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--green-d)}
+.nav-toggle svg{width:22px;height:22px;display:block}
+.main-nav{display:flex;gap:6px}
+.main-nav button{border:1px solid transparent;background:transparent;color:var(--ink);font-weight:700;font-size:.88rem;padding:8px 13px;border-radius:10px}
+.main-nav button:hover{background:var(--green-l)}
+.main-nav button.active{background:var(--green);color:#fff}
+
+/* ============ View ============ */
+.view{padding:26px 0 64px;display:none}
+.view.active{display:block}
+.view-title{font-size:1.5rem;font-weight:800;margin-bottom:4px}
+.view-sub{color:var(--muted);font-size:.93rem;margin-bottom:20px}
+.section-title{font-size:1.08rem;font-weight:800;margin:26px 0 12px}
+
+/* ============ Kartu & Tombol ============ */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.grid-2{grid-template-columns:1fr}
+.grid-3{grid-template-columns:1fr}
+@media(min-width:640px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid-3{grid-template-columns:1fr 1fr 1fr}}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:11px;transition:background .15s,color .15s,border-color .15s;text-decoration:none}
+.btn:hover{border-color:var(--green)}
+.btn-primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-d)}
+.btn-amber{background:var(--amber);border-color:var(--amber);color:#fff}
+.btn-ghost{background:transparent}
+.btn-danger{background:var(--red-l);border-color:#e6b3ae;color:var(--red)}
+.btn-sm{padding:7px 12px;font-size:.84rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.chip{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--green-l);color:var(--green-d)}
+.chip.amber{background:var(--amber-l);color:var(--amber)}
+.chip.red{background:var(--red-l);color:var(--red)}
+
+/* ============ Beranda ============ */
+.hero{background:linear-gradient(135deg,var(--green) 0%,var(--green-d) 100%);color:#fff;border-radius:18px;padding:30px 26px;margin-bottom:22px}
+.hero h2{font-size:1.55rem;font-weight:800;margin-bottom:8px}
+.hero p{opacity:.92;font-size:.95rem;max-width:62ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .btn{background:#fff;color:var(--green-d)}
+.hero .btn.ghost-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.feature-card .ficon{width:40px;height:40px;border-radius:11px;background:var(--green-l);display:flex;align-items:center;justify-content:center;color:var(--green);margin-bottom:10px}
+.feature-card .ficon svg{width:22px;height:22px}
+.feature-card h3{font-size:.98rem;margin-bottom:6px}
+.feature-card p{font-size:.86rem;color:var(--muted)}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+@media(min-width:640px){.stat-row{grid-template-columns:repeat(4,1fr)}}
+.stat-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat-box .num{font-size:1.5rem;font-weight:800;color:var(--green-d)}
+.stat-box .lbl{font-size:.76rem;color:var(--muted)}
+
+/* ============ Materi ============ */
+.materi-item{margin-bottom:14px;overflow:hidden}
+.materi-head{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;text-align:left;padding:4px 2px}
+.materi-num{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:var(--green-l);color:var(--green-d);font-weight:800;display:flex;align-items:center;justify-content:center}
+.materi-head-txt{flex:1;min-width:0}
+.materi-head-txt h3{font-size:.96rem;font-weight:800}
+.materi-head-txt p{font-size:.78rem;color:var(--muted)}
+.materi-chevron{color:var(--muted);transition:transform .2s}
+.materi-item.open .materi-chevron{transform:rotate(180deg)}
+.materi-body{display:none;padding:14px 4px 6px;border-top:1px dashed var(--line);margin-top:10px}
+.materi-item.open .materi-body{display:block}
+.materi-body h4{font-size:.9rem;font-weight:800;margin:14px 0 7px;color:var(--green-d)}
+.materi-body p{font-size:.9rem;margin-bottom:8px}
+.materi-body ul,.materi-body ol{margin:6px 0 10px 20px;font-size:.9rem}
+.materi-body li{margin-bottom:5px}
+.table-wrap{overflow-x:auto;margin:8px 0 12px}
+.data-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0 12px;table-layout:fixed}
+.table-wrap .data-table{margin:0;min-width:480px}
+.data-table th,.data-table td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.data-table th{background:var(--green-l);color:var(--green-d);font-weight:700}
+.data-table td.ar-cell{text-align:right}
+.note{background:var(--amber-l);border-left:4px solid var(--amber);padding:10px 13px;border-radius:0 10px 10px 0;font-size:.86rem;margin:10px 0}
+.materi-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.badge-done{font-size:.78rem;color:var(--green-d);font-weight:700}
+
+/* ============ Contoh soal ============ */
+.contoh-item{margin-bottom:16px}
+.contoh-item .soal-text{font-size:.93rem;margin:10px 0}
+.opsi-list{list-style:none;margin:8px 0}
+.opsi-list li{padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;font-size:.88rem;background:var(--panel-2)}
+.opsi-list li .k{font-weight:800;color:var(--green-d);margin-right:8px}
+.steps{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.steps h4{font-size:.88rem;margin-bottom:8px;color:var(--green-d)}
+.steps ol{margin-left:20px;font-size:.88rem}
+.steps li{margin-bottom:8px}
+.jawaban-benar{margin-top:10px;font-size:.88rem;background:var(--green-l);border-radius:10px;padding:9px 13px}
+
+/* ============ Evaluasi ============ */
+.setup-card{max-width:640px;margin:0 auto}
+.choice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.choice-btn{border:2px solid var(--line);background:var(--panel-2);border-radius:12px;padding:14px 8px;text-align:center}
+.choice-btn .big{font-size:1.5rem;font-weight:800;color:var(--green-d)}
+.choice-btn small{color:var(--muted);font-size:.74rem}
+.choice-btn.selected{border-color:var(--green);background:var(--green-l)}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.progress-track{height:9px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:var(--green);border-radius:99px;width:0;transition:width .25s}
+.q-meta{font-size:.8rem;color:var(--muted);font-weight:700}
+.quiz-card{padding:22px}
+.q-text{font-size:1rem;font-weight:600;margin-bottom:14px}
+.q-ar{margin:10px 0 14px}
+.option-btn{display:flex;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--panel-2);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:.92rem;align-items:flex-start}
+.option-btn .key{flex:0 0 28px;height:28px;border-radius:8px;background:var(--green-l);color:var(--green-d);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.option-btn>span:last-child{flex:1;min-width:0}
+.option-btn.selected{border-color:var(--green);background:var(--green-l)}
+.option-btn.selected .key{background:var(--green);color:#fff}
+.q-text{overflow-wrap:anywhere}
+.quiz-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.nav-dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.nav-dots button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);font-size:.78rem;font-weight:700}
+.nav-dots button.answered{background:var(--green);color:#fff;border-color:var(--green)}
+.nav-dots button.current{outline:2px solid var(--amber)}
+.nav-dots button.marked{border-color:var(--amber)}
+
+/* ============ Hasil ============ */
+.result-hero{text-align:center;padding:26px}
+.score-ring{width:150px;height:150px;margin:0 auto 12px;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-ring .score-num b{font-size:2.1rem;color:var(--green-d)}
+.score-ring .score-num span{font-size:.74rem;color:var(--muted)}
+.grade-label{font-size:.95rem;font-weight:800;margin-top:4px}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.result-stats .rs{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.result-stats .rs b{display:block;font-size:1.3rem}
+.rs.ok b{color:var(--green)} .rs.no b{color:var(--red)} .rs.blank b{color:var(--amber)}
+.review-item{margin-bottom:14px;padding:16px}
+.review-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.review-q{font-size:.92rem;font-weight:600;flex:1;min-width:0}
+.status-badge{font-size:.74rem;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.status-badge.ok{background:var(--green-l);color:var(--green-d)}
+.status-badge.no{background:var(--red-l);color:var(--red)}
+.status-badge.blank{background:var(--amber-l);color:var(--amber)}
+.review-opts{list-style:none;margin:8px 0}
+.review-opts li{font-size:.86rem;padding:7px 11px;border-radius:9px;margin-bottom:5px;border:1px solid transparent}
+.review-opts li.correct{background:var(--green-l);border-color:#bfe3d6}
+.review-opts li.wrong{background:var(--red-l);border-color:#eec0bb}
+.review-opts li .tag{font-weight:800;font-size:.74rem;margin-right:6px}
+.review-pemb{font-size:.85rem;background:var(--panel-2);border:1px dashed var(--line);border-radius:10px;padding:10px 13px;margin-top:8px}
+.review-pemb b{color:var(--green-d)}
+
+/* ============ Progres ============ */
+.history-bar{margin-bottom:14px}
+.history-bar .hb-top{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px}
+.history-bar .hb-track{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.history-bar .hb-fill{height:100%;background:var(--green);border-radius:99px}
+.materi-check li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.9rem;list-style:none}
+.materi-check .tick{color:var(--green);font-weight:800}
+.empty-note{color:var(--muted);font-size:.88rem;background:var(--panel-2);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+
+/* ============ Footer ============ */
+.site-footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.8rem;text-align:center;background:var(--panel)}
+.site-footer b{color:var(--ink)}
+
+/* ============ Mobile nav ============ */
+@media(max-width:760px){
+  .nav-toggle{display:inline-flex}
+  .main-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 18px;gap:4px}
+  .main-nav.open{display:flex}
+  .main-nav button{text-align:left;padding:11px 12px}
+  .brand h1{font-size:.92rem}
+  .hero h2{font-size:1.28rem}
+  .quiz-nav{flex-direction:column-reverse}
+  .quiz-nav .btn{width:100%;justify-content:center}
+  .choice-row{gap:8px}
+  .choice-btn{padding:12px 4px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+      </div>
+      <div>
+        <h1>Ruang Belajar Bahasa Arab</h1>
+        <p>Belajar mandiri untuk siswa Kelas XI &amp; XII</p>
+      </div>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <button data-route="beranda" class="active">Beranda</button>
+      <button data-route="materi">Materi Belajar</button>
+      <button data-route="contoh">Contoh Soal</button>
+      <button data-route="evaluasi">Evaluasi</button>
+      <button data-route="progres">Progres Saya</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ===== View: Beranda ===== -->
+  <section id="view-beranda" class="view active">
+    <div class="hero">
+      <h2>Belajar Bahasa Arab dari Dasar, Santai, dan Terukur</h2>
+      <p>Aplikasi ini dirancang untuk siswa Kelas XI dan XII yang belajar mandiri: materi ringkas, contoh soal dengan pembahasan bertahap, bank soal acak dengan penilaian otomatis, dan progres yang tersimpan di perangkat Anda.</p>
+      <div class="hero-actions">
+        <button class="btn" data-goto="materi">Mulai Baca Materi</button>
+        <button class="btn ghost-light" data-goto="evaluasi">Coba Evaluasi Singkat</button>
+      </div>
+    </div>
+
+    <div class="stat-row" id="berandaStats"></div>
+
+    <h3 class="section-title">Fitur Utama</h3>
+    <div class="grid grid-3">
+      <div class="card feature-card">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg></div>
+        <h3>Materi Lengkap &amp; Mudah Dipahami</h3>
+        <p>Delapan bab inti bahasa Arab (kaidah, kosakata, dan bacaan) disertai contoh, tabel, dan catatan penting untuk belajar mandiri.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Contoh Soal + Pembahasan Bertahap</h3>
+        <p>Setiap contoh soal diuraikan langkah demi langkah sehingga alasan jawaban benar benar terlihat, bukan sekadar kunci.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Evaluasi Acak &amp; Nilai Otomatis</h3>
+        <p>Pilih 10, 20, atau 30 soal. Soal dan pilihan jawaban diacak setiap sesi. Nilai dihitung otomatis dan pembahasan tampil setelah selesai.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg></div>
+        <h3>Progres Tersimpan di Perangkat</h3>
+        <p> Materi yang sudah dibaca, riwayat nilai, dan soal yang perlu diulang tersimpan otomatis di browser perangkat tanpa akun atau biaya.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Responsif untuk HP, Tablet, dan Komputer</h3>
+        <p>Tata letak menyesuaikan layar: nyaman dibaca dan dikerjakan dari ponsel maupun layar lebar.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-6 0v4"/><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M8 14h8"/></svg></div>
+        <h3>Bekerja Tanpa API / Biaya Layanan</h3>
+        <p>Murni HTML, CSS, dan JavaScript di sisi browser. Cukup buka file atau unggah ke GitHub Pages; tidak ada kunci API maupun langganan.</p>
+      </div>
+    </div>
+
+    <h3 class="section-title">Daftar Materi Belajar</h3>
+    <div id="berandaMateriList" class="grid grid-2"></div>
+  </section>
+
+  <!-- ===== View: Materi ===== -->
+  <section id="view-materi" class="view">
+    <h2 class="view-title">Materi Belajar</h2>
+    <p class="view-sub">Baca urut dari bab 1 hingga bab 8. Centang materi setelah selesai dibaca; progres tersimpan otomatis di perangkat.</p>
+    <div id="materiList"></div>
+  </section>
+
+  <!-- ===== View: Contoh ===== -->
+  <section id="view-contoh" class="view">
+    <h2 class="view-title">Contoh Soal &amp; Pembahasan Bertahap</h2>
+    <p class="view-sub">Pelajari pola pengerjaan berikut sebelum mengerjakan evaluasi. Klik tombol untuk membuka langkah penyelesaian.</p>
+    <div id="contohList"></div>
+  </section>
+
+  <!-- ===== View: Evaluasi ===== -->
+  <section id="view-evaluasi" class="view">
+    <h2 class="view-title">Evaluasi Belajar</h2>
+    <p class="view-sub">Setiap sesi mengambil soal secara acak dari bank soal dan mengacak pilihan jawaban. Nilai dihitung otomatis setelah semua soal dikerjakan.</p>
+
+    <div id="evalSetup"></div>
+    <div id="evalRun" hidden></div>
+    <div id="evalResult" hidden></div>
+  </section>
+
+  <!-- ===== View: Progres ===== -->
+  <section id="view-progres" class="view">
+    <h2 class="view-title">Progres Saya</h2>
+    <p class="view-sub">Data tersimpan lokal di browser perangkat ini (localStorage) dan tidak dikirim ke mana pun.</p>
+    <div id="progresContent"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <b>Ruang Belajar Bahasa Arab</b> · Aplikasi belajar mandiri Bahasa Arab untuk siswa Kelas XI &amp; XII · Dibangun dengan HTML, CSS, dan JavaScript (tanpa API/biaya layanan)
+  </div>
+</footer>
+
+<script>
+/* ================= DATA: MATERI ================= */
+const MATERI = [
+{
+ id:1, bab:"Bab 1", judul:"Pengantar Kalimah: Isim, Fi'il, dan Harf",
+ ringkas:"Tiga jenis kata dasar bahasa Arab beserta ciri dan contohnya.",
+ tujuan:["Mengenal tiga jenis kalimah: isim, fi'il, dan harf.","Menyebutkan ciri masing-masing jenis kalimah.","Menemukan jenis kalimah pada contoh kalimat."],
+ blocks:[
+  {p:"Bahasa Arab membangun kalimat dari tiga jenis kata (<b>kalimah</b>): <b>isim</b> (kata benda/nama), <b>fi'il</b> (kata kerja), dan <b>harf</b> (kata tugas). Mengenali jenis kata adalah kunci memahami kaidah <i>nahwu</i> dan <i>sharf</i>."},
+  {table:{heads:["Jenis Kalimah","Pengertian","Contoh (Arab)","Arti"], arab:[2], rows:[
+    ["Isim (اِسْمٌ)","Kata benda, kata nama, atau kata sifat; menunjuk benda, orang, tempat, atau makna tetap","كِتَابٌ / مَدْرَسَةٌ / مُحَمَّدٌ","buku / sekolah / (nama) Muhammad"],
+    ["Fi'il (فِعْلٌ)","Kata kerja; menunjukkan perbuatan atau kejadian pada masa lampau, sekarang, atau yang akan datang","كَتَبَ / يَذْهَبُ","telah menulis / (sedang) pergi"],
+    ["Harf (حَرْفٌ)","Kata tugas yang maknanya muncul bila diiringi kata lain: kata depan, sambung, seru, dan sebagainya","فِي / مِنْ / إِلَى","di (dalam) / dari / ke"]
+  ]}},
+  {h:"Ciri-ciri yang mudah dikenali"},
+  {list:[
+    "<b>Isim</b>: dapat didahului huruf jar, misalnya <span class='ar'>فِي الْكِتَابِ</span> (di dalam buku); sering berakhiran tanwin; dapat menjadi awal kalimat nominal.",
+    "<b>Fi'il</b>: menunjukkan perbuatan; dibedakan menurut waktu: <i>madhi</i> (lampau), <i>mudhari'</i> (sekarang/akan datang), dan <i>amar/nahi</i> (perintah/larangan).",
+    "<b>Harf</b>: tidak dapat berdiri sendiri maknanya; contohnya huruf jar, huruf sambung (وَ), dan huruf penjelas."
+  ]},
+  {h:"Contoh analisis kalimat"},
+  {p:"<span class='ar block'>ذَهَبَ مُحَمَّدٌ إِلَى الْمَدْرَسَةِ</span> artinya: Muhammad pergi ke sekolah. Rinciannya: <span class='ar'>ذَهَبَ</span> = fi'il (pergi); <span class='ar'>مُحَمَّدٌ</span> = isim (pelaku); <span class='ar'>إِلَى</span> = harf jar (ke); <span class='ar'>الْمَدْرَسَةِ</span> = isim (sekolah) yang berada setelah huruf jar."},
+  {note:"Kesalahan umum: mengira semua kata berharakat akhir fathah itu fi'il. Ciri sebenarnya adalah makna perbuatan, bukan sekadar harakat. Latih membedakan dengan membaca contoh berulang."}
+ ]
+},
+{
+ id:2, bab:"Bab 2", judul:"Al-Dhamir: Kata Ganti Orang",
+ ringkas:"Kata ganti untuk pembicara, lawan bicara, dan pihak ketiga, tunggal maupun jamak.",
+ tujuan:["Mengenal dhamir tunggal dan jamak yang lazim dipelajari di kelas XI–XII.","Menerjemahkan dhamir ke bahasa Indonesia.","Mengenal dhamir yang menempel di akhir kata (dhamir muttasil)."],
+ blocks:[
+  {p:"<b>Dhamir</b> (ضَمِير) adalah kata ganti yang menggantikan orang atau benda agar kalimat tidak berulang menyebut nama. Dhamir dibedakan berdasarkan jumlah orang (tunggal/jamak) dan jenis kelamin."},
+  {h:"Dhamir mandiri (dhamir muntashib / terpisah)"},
+  {table:{heads:["Dhamir","Arab","Arti / Pemakaian"], arab:[1], rows:[
+    ["أَنَا","<span class='ar'>أَنَا</span>","saya / aku (pembicara tunggal)"],
+    ["أَنْتَ","<span class='ar'>أَنْتَ</span>","kamu (lawan bicara laki-laki tunggal)"],
+    ["أَنْتِ","<span class='ar'>أَنْتِ</span>","kamu (lawan bicara perempuan tunggal)"],
+    ["هُوَ","<span class='ar'>هُوَ</span>","dia (laki-laki tunggal)"],
+    ["هِيَ","<span class='ar'>هِيَ</span>","dia (perempuan tunggal)"],
+    ["نَحْنُ","<span class='ar'>نَحْنُ</span>","kami / kita (kelompok pembicara)"],
+    ["أَنْتُمْ","<span class='ar'>أَنْتُمْ</span>","kamu sekalian (kelompok laki-laki)"],
+    ["هُمْ","<span class='ar'>هُمْ</span>","mereka (kelompok laki-laki)"],
+    ["هُنَّ","<span class='ar'>هُنَّ</span>","mereka (kelompok perempuan)"]
+  ]}},
+  {h:"Dhamir yang menempel (dhamir muttasil)"},
+  {p:"Dhamir ini menulis di akhir kata benda atau kata kerja, misalnya posesif milik:"},
+  {table:{heads:["Contoh","Arti"], arab:[0], rows:[
+    ["<span class='ar'>كِتَابِي</span>","bukuku"],
+    ["<span class='ar'>كِتَابُكَ</span>","bukumu (untuk laki-laki)"],
+    ["<span class='ar'>كِتَابُهُ</span>","bukunya (laki-laki)"],
+    ["<span class='ar'>كِتَابُهَا</span>","bukunya (perempuan)"],
+    ["<span class='ar'>كِتَابُنَا</span>","buku kami / kita"]
+  ]}},
+  {note:"Perhatikan huruf akhir dhamir: هُ menunjuk laki-laki, هَا menunjuk perempuan, ي menunjuk pembicara (aku/-ku), نَا menompok kelompok (kami/-nya bersama)."}
+ ]
+},
+{
+ id:3, bab:"Bab 3", judul:"Huruf Jar (Kata Depan) dan Hukumnya",
+ ringkas:"Kata depan yang menghubungkan kata kerja dengan kata benda, serta hukum i'rab-nya.",
+ tujuan:["Mengenal huruf jar yang paling sering dipakai.","Memahami hukum isim setelah huruf jar (majrur).","Menerjemahkan kalimat sederhana yang memakai huruf jar."],
+ blocks:[
+  {p:"<b>Huruf jar</b> (حُرُوف الْجَر) adalah kata tugas yang mengantarkan isim setelahnya. Hukum utama: isim yang berada setelah huruf jar berkedudukan <b>majrur</b> dengan tanda <b>kasrah</b> (ـِ) di akhirnya."},
+  {table:{heads:["Huruf Jar","Arti","Contoh Kalimat","Terjemahan"], arab:[0,2], rows:[
+    ["فِي","di / dalam","<span class='ar'>هُوَ فِي الْفَصْلِ</span>","Dia di dalam kelas"],
+    ["مِنْ","dari","<span class='ar'>ذَهَبْتُ مِنَ الْبَيْتِ</span>","Aku pergi dari rumah"],
+    ["إِلَى","ke","<span class='ar'>ذَهَبَ إِلَى الْمَسْجِدِ</span>","Dia pergi ke masjid"],
+    ["عَلَى","di atas","<span class='ar'>الْكِتَابُ عَلَى الطَّاوِلَةِ</span>","Buku di atas meja"],
+    ["بِـ","dengan / menggunakan","<span class='ar'>كَتَبَ بِالْقَلَمِ</span>","Menulis dengan pena"],
+    ["لِـ","untuk / milik","<span class='ar'>الْكِتَابُ لِلطَّالِبِ</span>","Buku itu milik siswa"],
+    ["عَنْ","tentang / dari (membahas)","<span class='ar'>سَأَلْتُ عَنِ الدَّرْسِ</span>","Aku bertanya tentang pelajaran"]
+  ]}},
+  {h:"Mengapa berakhir kasrah?"},
+  {list:[
+    "Huruf jar membuat isim sesudahnya ber-i'rab jar (majrur).",
+    "Tanda jar yang utama adalah <b>kasrah</b>: <span class='ar'>الْمَدْرَسَةِ</span>, <span class='ar'>الْبَيْتِ</span>, <span class='ar'>الْقَلَمِ</span>.",
+    "Perhatikan bedanya: sebelum huruf jar kata berubah harakat akhirnya, misalnya <span class='ar'>الْمَدْرَسَةُ</span> (marfu') menjadi <span class='ar'>إِلَى الْمَدْرَسَةِ</span> (majrur)."
+  ]},
+  {note:"Latihan cepat: sebutkan huruf jar pada <span class='ar block'>أَشْرَبُ الْمَاءَ بِالْكُوبِ فِي الصَّبَاحِ</span> (Aku minum air dengan gelas pada pagi hari): hurufnya بِ dan فِي; isim sesudahnya (الْكُوبِ, الصَّبَاحِ) berakhir kasrah."}
+ ]
+},
+{
+ id:4, bab:"Bab 4", judul:"Kalimat Nominal dan Kalimat Verbal",
+ ringkas:"Mubtada'-Khabar pada kalimat nominal; Fa'il-Maf'ul bih pada kalimat verbal.",
+ tujuan:["Membedakan kalimat ismiyah dan fi'liyah.","Menemukan mubtada' dan khabar.","Menemukan fa'il dan maf'ul bih."],
+ blocks:[
+  {h:"A. Kalimat Nominal (الْجُمْلَة الْاِسْمِيَّة)"},
+  {p:"Kalimat yang diawali oleh isim. Struktur dasar: <b>mubtada'</b> (yang dibicarakan, pembuka) + <b>khabar</b> (keterangan/predikat). Keduanya berkedudukan marfu' (berdammah)."},
+  {table:{heads:["Contoh","Mubtada'","Khabar","Arti"], arab:[0,1,2], rows:[
+    ["<span class='ar'>مُحَمَّدٌ طَالِبٌ</span>","<span class='ar'>مُحَمَّدٌ</span>","<span class='ar'>طَالِبٌ</span>","Muhammad seorang pelajar"],
+    ["<span class='ar'>اللَّهُ رَبُّنَا</span>","<span class='ar'>اللَّهُ</span>","<span class='ar'>رَبُّنَا</span>","Allah adalah Tuhan kami"],
+    ["<span class='ar'>الْمَدْرَسَةُ كَبِيرَةٌ</span>","<span class='ar'>الْمَدْرَسَةُ</span>","<span class='ar'>كَبِيرَةٌ</span>","Sekolah itu luas"]
+  ]}},
+  {h:"B. Kalimat Verbal (الْجُمْلَة الْفِعْلِيَّة)"},
+  {p:"Kalimat yang diawali oleh fi'il. Struktur dasar: <b>fi'il</b> (kata kerja) – <b>fa'il</b> (pelaku, marfu' berdammah) – <b>maf'ul bih</b> (objek yang dikenai perbuatan, mansub berfathah)."},
+  {table:{heads:["Contoh","Fa'il (pelaku)","Maf'ul bih (objek)","Arti"], arab:[0,1,2], rows:[
+    ["<span class='ar'>كَتَبَ الطَّالِبُ الدَّرْسَ</span>","<span class='ar'>الطَّالِبُ</span>","<span class='ar'>الدَّرْسَ</span>","Pelajar menulis pelajaran"],
+    ["<span class='ar'>ضَرَبَ الْمُعَلِّمُ التِّلْمِيذَ</span>","<span class='ar'>الْمُعَلِّمُ</span>","<span class='ar'>التِّلْمِيذَ</span>","Guru memukul murid"],
+    ["<span class='ar'>قَرَأَتْ فَاطِمَةُ الْكِتَابَ</span>","<span class='ar'>فَاطِمَةُ</span>","<span class='ar'>الْكِتَابَ</span>","Fatimah membaca buku"]
+  ]}},
+  {note:"Trik mengenali: jika kata pertama adalah isim → umumnya kalimat nominal; jika kata pertama adalah fi'il → kalimat verbal. Fa'il menjawab 'siapa yang berbuat?', sedangkan maf'ul bih menjawab 'apa yang dikenai perbuatan?'"}
+ ]
+},
+{
+ id:5, bab:"Bab 5", judul:"I'rab Dasar: Rafa', Nashab, dan Jar",
+ ringkas:"Tanda harakat akhir kata menurut kedudukannya: dammah, fathah, kasrah.",
+ tujuan:["Mengerti makna rafa', nashab, dan jar.","Mengenal tanda harakat utamanya.","Menentukan i'rab kata dalam posisi lazim."],
+ blocks:[
+  {p:"<b>I'rab</b> adalah perubahan harakat akhir kata sesuai kedudukannya dalam kalimat. Tiga kedudukan dasar: <b>rafa'</b>, <b>nashab</b>, dan <b>jar</b>. Tanda utamanya berupa tiga harakat pokok."},
+  {table:{heads:["I'rab","Tanda Utama","Contoh Kedudukan","Contoh Kata"], arab:[0,3], rows:[
+    ["رَفْع (Rafa')","Dammah ـُ","mubtada' dan fa'il (pelaku)","<span class='ar'>مُحَمَّدٌ</span> / <span class='ar'>الطَّالِبُ</span>"],
+    ["نَصْب (Nashab)","Fathah ـَ","maf'ul bih (objek)","<span class='ar'>الدَّرْسَ</span> / <span class='ar'>الْكِتَابَ</span>"],
+    ["جَر (Jar)","Kasrah ـِ","isim setelah huruf jar","<span class='ar'>الْمَدْرَسَةِ</span> / <span class='ar'>الْبَيْتِ</span>"]
+  ]}},
+  {h:"Memakai ketiganya dalam satu kalimat"},
+  {p:"<span class='ar block'>ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ</span> — <span class='ar'>الطَّالِبُ</span> adalah fa'il sehingga <b>marfu'</b> berakhiran dammah; <span class='ar'>الْمَدْرَسَةِ</span> berada setelah huruf jar إِلَى sehingga <b>majrur</b> berakhiran kasrah."},
+  {list:[
+    "<b>Rafa'</b> = naik; kata pelaku dan pembuka kalimat nominal.",
+    "<b>Nashab</b> = turun terbuka; kata objek dan kata keterangan waktu/tempat.",
+    "<b>Jar</b> = tertutup ke samping; isim yang diantar huruf jar."
+  ]},
+  {note:"Harakat di tengah kata (contoh vokal bacaan) tidak dihitung sebagai tanda i'rab. Yang diperhatikan adalah harakat di <b>akhir</b> kata."}
+ ]
+},
+{
+ id:6, bab:"Bab 6", judul:"Bentuk Fi'il: Madhi, Mudhari', Amar, dan Nahi",
+ ringkas:"Empat bentuk kata kerja dan cara mengenalinya dari awalan serta akhiran.",
+ tujuan:["Membedakan fi'il madhi, mudhari', amar, dan nahi.","Mengenal huruf mudhara'ah pada awal mudhari'.","Menyusun bentuk perintah dari kata dasar."],
+ blocks:[
+  {table:{heads:["Bentuk","Arab","Arti / Fungsi"], arab:[1], rows:[
+    ["Fi'il Madhi (lampau)","<span class='ar'>كَتَبَ</span>","telah menulis; perbuatan yang sudah berlalu"],
+    ["Fi'il Mudhari' (sekarang/akan datang)","<span class='ar'>يَكْتُبُ</span>","sedang/akan menulis"],
+    ["Fi'il Amar (perintah)","<span class='ar'>اُكْتُبْ</span>","tulislah! (memerintah orang kedua)"],
+    ["Fi'il Nahi (larangan)","<span class='ar'>لَا تَكْتُبْ</span>","jangan menulis! (melarang)"]
+  ]}},
+  {h:"Ciri mudhari'"},
+  {p:"Fi'il mudhari' diawali salah satu dari <b>huruf mudhara'ah</b>: أَ (alif), يَ (ya'), تَ (ta'), نَ (nun). Contoh: <span class='ar'>أَذْهَبُ</span>, <span class='ar'>يَذْهَبُ</span>, <span class='ar'>تَذْهَبِينَ</span>, <span class='ar'>نَذْهَبُ</span>."},
+  {h:"Ciri amar dan nahi"},
+  {list:[
+    "<b>Amar</b> bermakna menyuruh; umumnya diawali hamzah (اُكْتُبْ) dan berakhir sukun pada bentuk dasar tunggal maskulin.",
+    "<b>Nahi</b> diawali <span class='ar'>لَا</span> (kunci larangan) diikuti fi'il mudhari': <span class='ar'>لَا تَكْتُبْ</span>.",
+    "Bentuk dasar باب <i>kata kerja tiga huruf</i>: كَتَبَ – يَكْتُبُ – اُكْتُبْ – لَا تَكْتُبْ; polanya dipakai banyak kata lain seperti ذَهَبَ – يَذْهَبُ."
+  ]},
+  {note:"Bandingkan: <span class='ar'>ذَهَبَ</span> (dia pergi, lampau) – <span class='ar'>يَذْهَبُ</span> (dia pergi/akan pergi) – <span class='ar'>اذْهَبْ</span> (pergilah!) – <span class='ar'>لَا تَذْهَبْ</span> (jangan pergi!)."}
+ ]
+},
+{
+ id:7, bab:"Bab 7", judul:"Al-A'dad (Angka) dan Jamak (Bentuk Jamak Kata Benda)",
+ ringkas:"Angka 1–10 dalam bahasa Arab dan contoh mufrad vs jamak.",
+ tujuan:["Mengenal bentuk angka satu sampai sepuluh.","Membedakan bentuk tunggal (mufrad) dan jamak.","Menemukan jamak lazim dari kata benda sehari-hari."],
+ blocks:[
+  {h:"Angka 1–10"},
+  {table:{heads:["Angka","Arab","Arti"], arab:[1], rows:[
+    ["1","<span class='ar'>وَاحِدٌ</span>","satu"],
+    ["2","<span class='ar'>اِثْنَانِ</span>","dua"],
+    ["3","<span class='ar'>ثَلَاثَةٌ</span>","tiga"],
+    ["4","<span class='ar'>أَرْبَعَةٌ</span>","empat"],
+    ["5","<span class='ar'>خَمْسَةٌ</span>","lima"],
+    ["6","<span class='ar'>سِتَّةٌ</span>","enam"],
+    ["7","<span class='ar'>سَبْعَةٌ</span>","tujuh"],
+    ["8","<span class='ar'>ثَمَانِيَةٌ</span>","delapan"],
+    ["9","<span class='ar'>تِسْعَةٌ</span>","sembilan"],
+    ["10","<span class='ar'>عَشَرَةٌ</span>","sepuluh"]
+  ]}},
+  {h:"Mufrad dan jamak"},
+  {p:"<b>Mufrad</b> (مُفْرَد) = satu orang/benda; <b>jamak</b> (جَمْع) = lebih dari satu. Bahasa Arab memiliki pola jamak beragam yang dikenali melalui kosakata."},
+  {table:{heads:["Mufrad (tunggal)","Arti","Jamak","Arti jamak"], arab:[0,2], rows:[
+    ["<span class='ar'>كِتَابٌ</span>","buku","<span class='ar'>كُتُبٌ</span>","buku-buku"],
+    ["<span class='ar'>طَالِبٌ</span>","pelajar laki-laki","<span class='ar'>طُلَّابٌ</span>","para pelajar"],
+    ["<span class='ar'>مَدْرَسَةٌ</span>","sekolah","<span class='ar'>مَدَارِسُ</span>","sekolah-sekolah"],
+    ["<span class='ar'>قَلَمٌ</span>","pena","<span class='ar'>أَقْلَامٌ</span>","pena-pena"],
+    ["<span class='ar'>تِلْمِيذٌ</span>","murid","<span class='ar'>تَلَامِيذُ</span>","para murid"]
+  ]}},
+  {note:"Jamak tidak selalu punya satu pola tetap (ada jamak salim dan jamak taksiar). Untuk pemula, hafalkan contoh lazim terlebih dahulu; pola baru dianalisis pada tingkat lanjut."}
+ ]
+},
+{
+ id:8, bab:"Bab 8", judul:"Mufradat Tematik dan Qira'ah (Teks Bacaan Pendek)",
+ ringkas:"Kosakata sehari-hari plus teks bacaan sederhana dengan terjemahan.",
+ tujuan:["Menguasai kosakata inti sekolah, keluarga, dan waktu.","Membaca teks pendek dengan berharakat.","Memahami isi bacaan dan menjawab pertanyaan sederhana."],
+ blocks:[
+  {h:"Kosakata inti"},
+  {table:{heads:["Kosakata","Arti","Kosakata","Arti"], arab:[0,2], rows:[
+    ["<span class='ar'>مَدْرَسَةٌ</span>","sekolah","<span class='ar'>بَيْتٌ</span>","rumah"],
+    ["<span class='ar'>مُعَلِّمٌ</span>","guru laki-laki","<span class='ar'>طَالِبٌ</span>","pelajar laki-laki"],
+    ["<span class='ar'>كِتَابٌ</span>","buku","<span class='ar'>دَفْتَرٌ</span>","buku tulis"],
+    ["<span class='ar'>قَلَمٌ</span>","pena","<span class='ar'>مَسْجِدٌ</span>","masjid"],
+    ["<span class='ar'>وَقْتٌ</span>","waktu","<span class='ar'>صَبَاحٌ</span>","pagi"],
+    ["<span class='ar'>مَسَاءٌ</span>","sore / malam","<span class='ar'>فَصْلٌ</span>","kelas (ruang)"]
+  ]}},
+  {h:"Teks qira'ah"},
+  {p:"<span class='ar block'>التِّلْمِيذُ يَذْهَبُ إِلَى الْمَدْرَسَةِ فِي الصَّبَاحِ. يَجْلِسُ فِي الْفَصْلِ وَيَقْرَأُ الدَّرْسَ. ثُمَّ يَكْتُبُ الدُّرُوسَ فِي الدَّفْتَرِ. الْمُعَلِّمُ يَشْرَحُ الدَّرْسَ لِلتَّلَامِيذِ وَيَسْأَلُهُمْ أَسْئِلَةً كَثِيرَةً.</span>"},
+  {p:"<b>Terjemahan:</b> Murid pergi ke sekolah pada pagi hari. Dia duduk di kelas dan membaca pelajaran. Kemudian ia menulis pelajaran-pelajaran di buku tulis. Guru menjelaskan pelajaran kepada para murid dan mengajukan banyak pertanyaan kepada mereka."},
+  {h:"Latihan pemahaman bacaan"},
+  {ol:[
+    "Ke mana murid pergi pada pagi hari? <i>Jawaban: ke sekolah (إِلَى الْمَدْرَسَةِ).</i>",
+    "Di mana murid duduk sebelum membaca pelajaran? <i>Jawaban: di dalam kelas (فِي الْفَصْلِ).</i>",
+    "Apa yang dituliskan murid di buku tulis? <i>Jawaban: pelajaran-pelajaran (الدُّرُوسَ).</i>",
+    "Apa kegiatan guru dalam teks tersebut? <i>Jawaban: menjelaskan pelajaran dan bertanya kepada para murid.</i>"
+  ]},
+  {note:"Tips membaca: ikuti harakat satu per satu, pahami makna tiap kata, lalu hubungkan dengan kalimat terjemahan. Ulangi bacaan 2–3 kali untuk kefasihan."}
+ ]
+}
+];
+
+/* ================= DATA: CONTOH SOAL ================= */
+const CONTOH = [
+{
+ id:1, topik:"Bab 1 · Jenis Kalimah",
+ q:"Perhatikan potongan kalimat berikut:<br><span class='ar block'>كَتَبَ الطَّالِبُ الدَّرْسَ</span>Kata <span class='ar'>كَتَبَ</span> termasuk jenis kalimah …",
+ opts:["Isim (kata benda / nama)","Fi'il (kata kerja)","Harf (kata tugas)","Dhamir (kata ganti)"],
+ kunci:0,
+ langkah:[
+  "Ingat tiga jenis kalimah: isim (benda/nama), fi'il (perbuatan/kerja), dan harf (kata tugas seperti kata depan).",
+  "Makna kata <span class='ar'>كَتَبَ</span> adalah “telah menulis”, yaitu sebuah perbuatan yang dilakukan oleh pelaku.",
+  "Kata yang menunjukkan perbuatan disebut fi'il; bentuk ini adalah fi'il madhi karena perbuatan terjadi pada masa lalu.",
+  "Kesimpulan: <span class='ar'>كَتَبَ</span> = fi'il, sehingga jawaban yang benar adalah pilihan B."
+ ],
+ inti:"Kata kerja (fi'il) menunjukkan perbuatan, bukan benda atau kata tugas."
+},
+{
+ id:2, topik:"Bab 3 · Huruf Jar dan I'rab-nya",
+ q:"Pada kalimat <span class='ar block'>هُوَ فِي الْفَصْلِ</span> (Dia di dalam kelas), kata <span class='ar'>الْفَصْلِ</span> berakhiran harakat …",
+ opts:["Dammah ـُ (marfu')","Fathah ـَ (mansub)","Kasrah ـِ (majrur)","Sukun (tanpa harakat)"],
+ kunci:2,
+ langkah:[
+  "Cari huruf jar dalam kalimat: <span class='ar'>فِي</span> yang berarti “di/dalam”.",
+  "Hukum dasar nahwu: isim yang berada setelah huruf jar berkedudukan majrur.",
+  "Tanda i'rab jar yang utama adalah kasrah (ـِ) di akhir kata.",
+  "Oleh karena itu <span class='ar'>الْفَصْلِ</span> dibaca al-faṣli dan jawaban benar adalah pilihan C."
+ ],
+ inti:"Setiap isim yang diantar huruf jar (فِي، مِنْ، إِلَى, dsb.) berakhir kasrah (majrur)."
+},
+{
+ id:3, topik:"Bab 4 · Fa'il dan Maf'ul Bih",
+ q:"Perhatikan kalimat: <span class='ar block'>ضَرَبَ الْمُعَلِّمُ التِّلْمِيذَ</span> (Guru memukul murid). Yang berfungsi sebagai maf'ul bih (objek/perbuatan yang dikenai) adalah …",
+ opts:["<span class='ar'>ضَرَبَ</span>","<span class='ar'>الْمُعَلِّمُ</span>","<span class='ar'>التِّلْمِيذَ</span>","Seluruh kalimat"],
+ kunci:2,
+ langkah:[
+  "Susunan kalimat verbal: Fi'il (kata kerja) – Fa'il (pelaku) – Maf'ul bih (yang dikenai perbuatan).",
+  "<span class='ar'>ضَرَبَ</span> adalah fi'il “memukul”.",
+  "<span class='ar'>الْمُعَلِّمُ</span> adalah pelaku (fa'il, guru yang memukul), berakhir dammah karena marfu'.",
+  "<span class='ar'>التِّلْمِيذَ</span> adalah yang dikenai pukulan (maf'ul bih), berakhir fathah karena mansub. Jadi jawaban benar adalah pilihan C."
+ ],
+ inti:"Fa'il menjawab “siapa yang berbuat?”, maf'ul bih menjawab “apa/yang mana yang dikenai perbuatan?”."
+},
+{
+ id:4, topik:"Bab 4 · Mubtada' dan Khabar",
+ q:"Pada kalimat <span class='ar block'>مُحَمَّدٌ طَالِبٌ نَشِيطٌ</span>, kata yang berkedudukan sebagai khabar adalah …",
+ opts:["<span class='ar'>مُحَمَّدٌ</span>","<span class='ar'>طَالِبٌ</span>","<span class='ar'>نَشِيطٌ</span>","Tidak ada khabar pada kalimat ini"],
+ kunci:1,
+ langkah:[
+  "Kalimat nominal (ismiyah) diawali isim dengan struktur mubtada' + khabar.",
+  "<span class='ar'>مُحَمَّدٌ</span> adalah yang dibicarakan, sehingga berkedudukan sebagai mubtada'.",
+  "<span class='ar'>طَالِبٌ</span> adalah keterangan tentang Muhammad (seorang pelajar), sehingga berkedudukan sebagai khabar.",
+  "<span class='ar'>نَشِيطٌ</span> adalah sifat (na'at) bagi <span class='ar'>طَالِبٌ</span>, bukan khabar. Kedua unsur mubtada' dan khabar sama-sama marfu' (berdammah). Jawaban benar: pilihan B."
+ ],
+ inti:"Mubtada' = pembuka yang dibicarakan; khabar = informasi tentang mubtada'."
+},
+{
+ id:5, topik:"Bab 6 · Bentuk Fi'il Amar",
+ q:"Bentuk perintah (fi'il amar) dari kata kerja <span class='ar'>كَتَبَ</span> (menulis) adalah …",
+ opts:["<span class='ar'>يَكْتُبُ</span>","<span class='ar'>اُكْتُبْ</span>","<span class='ar'>لَا تَكْتُبْ</span>","<span class='ar'>كَتَبْتُ</span>"],
+ kunci:1,
+ langkah:[
+  "Amati bentuk dasar kata kerja: madhi <span class='ar'>كَتَبَ</span>, mudhari' <span class='ar'>يَكْتُبُ</span>.",
+  "Fi'il amar dibentuk dari mudhari' untuk orang kedua: awalan يَـ diganti hamzah washlah, dan akhir kata dibuat sukun: يَكْتُبُ → اُكْتُبْ.",
+  "<span class='ar'>لَا تَكْتُبْ</span> adalah bentuk nahi (larangan) karena diawali لَا, bukan perintah.",
+  "<span class='ar'>يَكْتُبُ</span> tetap mudhari'. Jawaban benar: <span class='ar'>اُكْتُبْ</span> (pilihan B) yang berarti “tulislah!”."
+ ],
+ inti:"Amar = memerintah (awalan hamzah, akhir sukun); nahi = melarang (diawali لَا)."
+},
+{
+ id:6, topik:"Bab 8 · Pemahaman Teks (Qira'ah)",
+ q:"Bacalah teks berikut:<br><span class='ar block'>يَذْهَبُ التِّلْمِيذُ إِلَى الْمَدْرَسَةِ صَبَاحًا وَيَكْتُبُ الدَّرْسَ فِي الدَّفْتَرِ</span>Kata <span class='ar'>صَبَاحًا</span> artinya …",
+ opts:["Sore hari","Malam hari","Pagi hari","Siang hari"],
+ kunci:2,
+ langkah:[
+  "Terjemahkan kata demi kata: يَذْهَبُ (pergi), التِّلْمِيذُ (murid), إِلَى (ke), الْمَدْرَسَةِ (sekolah), صَبَاحًا (pagi hari), وَيَكْتُبُ (lalu menulis), الدَّرْسَ (pelajaran), فِي (di dalam), الدَّفْتَرِ (buku tulis).",
+  "<span class='ar'>صَبَاحًا</span> adalah kata keterangan waktu (maf'ul fīhi) yang berarti pagi hari, oleh karena itu berakhir fathah (mansub).",
+  "Bandingkan lawan katanya: <span class='ar'>مَسَاءً</span> = sore/malam hari; <span class='ar'>لَيْلًا</span> = malam hari.",
+  "Jawaban benar: pilihan C (pagi hari)."
+ ],
+ inti:"Kata keterangan waktu dalam bahasa Arab sering berakhir fathah (mansub) dan dihafalkan bersama terjemahannya."
+}
+];
+
+/* ================= DATA: BANK SOAL ================= */
+const SOAL = [
+/* ---- A. Jenis Kalimah ---- */
+{id:1, topik:"Jenis Kalimah", q:"Kata <span class='ar'>كَتَبَ</span> (telah menulis) termasuk jenis kalimah …",
+ opts:["Isim (kata benda / nama)","Fi'il (kata kerja)","Harf (kata tugas)","Dhamir (kata ganti)"], kunci:1,
+ langkah:["Makna كَتَبَ adalah perbuatan “menulis”.","Kata yang menunjukkan perbuatan disebut fi'il.","Bentuk ini fi'il madhi karena perbuatan sudah lampau.","Jadi bukan isim maupun harf."]},
+{id:2, topik:"Jenis Kalimah", q:"Kata <span class='ar'>مَدْرَسَةٌ</span> (sekolah) tergolong …",
+ opts:["Isim","Fi'il","Harf","Fi'il amar"], kunci:0,
+ langkah:["مَدْرَسَةٌ menunjuk nama tempat (benda).","Nama/benda disebut isim.","Tidak menunjukkan perbuatan (bukan fi'il) dan bukan kata tugas."]},
+{id:3, topik:"Jenis Kalimah", q:"Kata <span class='ar'>فِي</span> (di / dalam) termasuk …",
+ opts:["Isim","Fi'il","Harf","Dhamir"], kunci:2,
+ langkah:["فِي tidak dapat berdiri sendiri maknanya tanpa kata benda sesudahnya.","Kata tugas penghubung seperti ini disebut harf (khususnya huruf jar).","Contoh: فِي الْفَصْلِ (di dalam kelas)."]},
+{id:4, topik:"Jenis Kalimah", q:"Berikut yang termasuk fi'il (kata kerja) adalah …",
+ opts:["<span class='ar'>الْكِتَابُ</span>","<span class='ar'>يَذْهَبُ</span>","<span class='ar'>فِي</span>","<span class='ar'>هُوَ</span>"], kunci:1,
+ langkah:["الْكِتَابُ = buku (isim).","يَذْهَبُ = pergi (fi'il mudhari').","فِي = di (harf); هُوَ = dia (dhamir)."]},
+{id:5, topik:"Jenis Kalimah", q:"Perhatikan: <span class='ar block'>هَذَا كِتَابٌ جَدِيدٌ</span>. Jumlah kata berjenis isim pada kalimat tersebut adalah …",
+ opts:["1","2","3","4"], kunci:2,
+ langkah:["هَذَا = isim isyarah (kata tunjuk).","كِتَابٌ = isim (buku).","جَدِيدٌ = isim sifat (baru) yang menerangkan كِتَابٌ.","Ketiganya isim, jadi jumlahnya tiga."]},
+{id:6, topik:"Jenis Kalimah", q:"Ciri utama fi'il madhi (kata kerja lampau) adalah …",
+ opts:["Menunjuk nama benda","Menunjukkan perbuatan yang sudah berlalu","Menggantikan nama orang","Menjadi kata depan"], kunci:1,
+ langkah:["Fi'il madhi menyiratkan perbuatan pada masa lalu, misalnya كَتَبَ (telah menulis).","Pilihan lain menggambarkan isim, dhamir, dan harf."]},
+/* ---- B. Dhamir ---- */
+{id:7, topik:"Al-Dhamir", q:"Dhamir <span class='ar'>أَنَا</span> artinya …",
+ opts:["Kamu (laki-laki)","Aku / saya","Dia (perempuan)","Mereka"], kunci:1,
+ langkah:["أَنَا dipakai pembicara untuk dirinya sendiri.","Padanan bahasa Indonesia: aku/saya."]},
+{id:8, topik:"Al-Dhamir", q:"<span class='ar'>هُوَ</span> digunakan untuk menunjuk …",
+ opts:["Dia perempuan tunggal","Kami sekelompok","Dia laki-laki tunggal","Kamu sekalian"], kunci:2,
+ langkah:["هُوَ = dia (laki-laki tunggal), pihak ketiga.","Lawan perempuannya adalah هِيَ."]},
+{id:9, topik:"Al-Dhamir", q:"Dhamir untuk “dia (perempuan tunggal)” adalah …",
+ opts:["<span class='ar'>هُوَ</span>","<span class='ar'>هِيَ</span>","<span class='ar'>أَنَا</span>","<span class='ar'>هُمْ</span>"], kunci:1,
+ langkah:["هِيَ = dia perempuan tunggal.","هُوَ untuk laki-laki; هُمْ untuk kelompok laki-laki."]},
+{id:10, topik:"Al-Dhamir", q:"<span class='ar'>نَحْنُ</span> bermakna …",
+ opts:["Kamu sekalian","Dia saja","Kami / kita (kelompok pembicara)","Ia sendirian"], kunci:2,
+ langkah:["نَحْنُ mencakup pembicara bersama orang lain: kami/kita.","Bentuk tunggal pembicara adalah أَنَا."]},
+{id:11, topik:"Al-Dhamir", q:"Pada kata <span class='ar'>كِتَابُهُ</span> (bukunya), dhamir yang menempel di akhir (ـهُ) bermakna …",
+ opts:["-ku","-mu","-nya (laki-laki)","-nya (perempuan)"], kunci:2,
+ langkah:["Dhamir muttasil ـهُ menunjuk pihak ketiga laki-laki tunggal.","Padanan -nya untuk perempuan adalah ـهَا pada كِتَابُهَا."]},
+/* ---- C. Huruf Jar ---- */
+{id:12, topik:"Huruf Jar", q:"Huruf jar <span class='ar'>فِي</span> artinya …",
+ opts:["Ke","Dari","Di / di dalam","Di atas"], kunci:2,
+ langkah:["فِي menyatakan tempat di dalam: فِي الْفَصْلِ = di dalam kelas.","إِلَى = ke; مِنْ = dari; عَلَى = di atas."]},
+{id:13, topik:"Huruf Jar", q:"<span class='ar'>إِلَى</span> pada <span class='ar'>ذَهَبَ إِلَى الْمَسْجِدِ</span> artinya …",
+ opts:["Dari","Ke","Dengan","Tentang"], kunci:1,
+ langkah:["إِلَى menyatakan arah tujuan: ke masjid.","مِنْ = dari; بِـ = dengan; عَنْ = tentang."]},
+{id:14, topik:"Huruf Jar", q:"Isim yang berada setelah huruf jar berkedudukan …",
+ opts:["Marfu'","Mansub","Majrur","Mabni"], kunci:2,
+ langkah:["Hukum nahwu: huruf jar menjarkan isim sesudahnya.","Kedudukan majrur bertanda kasrah di akhir kata."]},
+{id:15, topik:"Huruf Jar", q:"Pada kalimat <span class='ar block'>الطَّالِبُ فِي الْفَصْلِ</span>, huruf jar yang dipakai adalah …",
+ opts:["<span class='ar'>الطَّالِبُ</span>","<span class='ar'>فِي</span>","<span class='ar'>الْفَصْلِ</span>","Tidak ada huruf jar"], kunci:1,
+ langkah:["فِي adalah kata tugas penghubung tempat (huruf jar).","الطَّالِبُ dan الْفَصْلِ keduanya isim; الْفَصْلِ majrur karena setelah فِي."]},
+/* ---- D. Mubtada'/Khabar, Fa'il/Maf'ul bih ---- */
+{id:16, topik:"Kalimat Nominal", q:"Pada <span class='ar'>مُحَمَّدٌ طَالِبٌ</span>, kata <span class='ar'>مُحَمَّدٌ</span> berfungsi sebagai …",
+ opts:["Khabar","Mubtada'","Fa'il","Maf'ul bih"], kunci:1,
+ langkah:["Kalimat nominal diawali isim sebagai pembuka (mubtada').","مُحَمَّدٌ yang dibicarakan = mubtada'; طَالِبٌ = khabar."]},
+{id:17, topik:"Kalimat Verbal", q:"Pada <span class='ar block'>ذَهَبَ التِّلْمِيذُ إِلَى الْمَدْرَسَةِ</span>, <span class='ar'>التِّلْمِيذُ</span> berfungsi sebagai …",
+ opts:["Fa'il (pelaku)","Maf'ul bih (objek)","Khabar","Mubtada'"], kunci:0,
+ langkah:["Kalimat verbal: ذَهَبَ (fi'il) – التِّلْمِيذُ (pelaku) – إِلَى الْمَدْرَسَةِ (keterangan arah).","Pelaku disebut fa'il dan berkedudukan marfu'."]},
+{id:18, topik:"Kalimat Verbal", q:"Pada <span class='ar block'>ضَرَبَ الْمُعَلِّمُ التِّلْمِيذَ</span>, yang menjadi maf'ul bih adalah …",
+ opts:["<span class='ar'>ضَرَبَ</span>","<span class='ar'>الْمُعَلِّمُ</span>","<span class='ar'>التِّلْمِيذَ</span>","Tidak ada objek pada kalimat ini"], kunci:2,
+ langkah:["ضَرَبَ = fi'il; الْمُعَلِّمُ = pelaku (fa'il).","التِّلْمِيذَ = yang dikenai perbuatan (maf'ul bih), berakhiran fathah."]},
+{id:19, topik:"Kalimat Nominal", q:"Khabar dari kalimat <span class='ar'>اللَّهُ رَبُّنَا</span> adalah …",
+ opts:["<span class='ar'>اللَّهُ</span>","<span class='ar'>رَبُّنَا</span>","Tidak ada khabar","Keduanya khabar"], kunci:1,
+ langkah:["اللَّهُ = mubtada' (yang dibicarakan).","رَبُّنَا = keterangan “Tuhan kami” (khabar)."]},
+{id:20, topik:"Jenis Kalimat", q:"Kalimat berikut yang tergolong kalimat nominal (ismiyah) adalah …",
+ opts:["<span class='ar'>هُوَ طَالِبٌ</span>","<span class='ar'>ذَهَبَ زَيْدٌ</span>","<span class='ar'>يَكْتُبُ الدَّرْسَ</span>","<span class='ar'>اُكْتُبْ</span>"], kunci:0,
+ langkah:["Kalimat nominal diawali isim/dhamir: هُوَ طَالِبٌ (dia pelajar).","Pilihan lain diawali fi'il (ذَهَبَ, يَكْتُبُ, اُكْتُبْ) sehingga kalimat verbal."]},
+{id:21, topik:"I'rab Fa'il", q:"Fa'il (pelaku) dalam kalimat verbal berkedudukan i'rab …",
+ opts:["Mansub","Majrur","Marfu'","Majzum"], kunci:2,
+ langkah:["Fa'il adalah pelaku perbuatan sehingga hukumnya rafa'.","Tanda utamanya dammah, misalnya الطَّالِبُ."]},
+/* ---- E. I'rab ---- */
+{id:22, topik:"Tanda I'rab", q:"Tanda i'rab rafa' yang utama adalah …",
+ opts:["Fathah ـَ","Kasrah ـِ","Dammah ـُ","Sukun"], kunci:2,
+ langkah:["Rafa' bertanda dammah (ـُ) pada kata yang berkedudukan marfu'.","Fathah = nashab; kasrah = jar."]},
+{id:23, topik:"Tanda I'rab", q:"Tanda i'rab nashab (misalnya pada maf'ul bih) adalah …",
+ opts:["Dammah","Fathah","Kasrah","Tanwin kasrah"], kunci:1,
+ langkah:["Nashab bertanda fathah (ـَ), contoh الدَّرْسَ.","Maf'ul bih selalu mansub dalam pola dasar."]},
+{id:24, topik:"Tanda I'rab", q:"Tanda i'rab jar pada isim setelah huruf jar adalah …",
+ opts:["Dammah ـُ","Fathah ـَ","Kasrah ـِ","Dammatain"], kunci:2,
+ langkah:["Jar bertanda kasrah (ـِ), contoh إِلَى الْمَدْرَسَةِ.","Berbeda dengan rafa' (dammah) dan nashab (fathah)."]},
+{id:25, topik:"Penerapan I'rab", q:"Pada <span class='ar'>إِلَى الْمَدْرَسَةِ</span>, kata <span class='ar'>الْمَدْرَسَةِ</span> berakhiran kasrah karena …",
+ opts:["Menjadi fa'il (marfu')","Menjadi maf'ul bih (mansub)","Berada setelah huruf jar sehingga majrur","Termasuk kata kerja"], kunci:2,
+ langkah:["إِلَى adalah huruf jar.","Isim setelah huruf jar berkedudukan majrur dan bertanda kasrah."]},
+{id:26, topik:"Penerapan I'rab", q:"Kata <span class='ar'>الطَّالِبَ</span> sebagai maf'ul bih seharusnya berakhiran …",
+ opts:["Dammah ـُ","Fathah ـَ","Kasrah ـِ","Sukun"], kunci:1,
+ langkah:["Maf'ul bih adalah objek yang dikenai perbuatan.","Hukumnya nashab dengan tanda fathah (ـَ)."]},
+/* ---- F. Bentuk Fi'il ---- */
+{id:27, topik:"Bentuk Fi'il", q:"<span class='ar'>اُكْتُبْ</span> (tulislah!) tergolong …",
+ opts:["Fi'il madhi","Fi'il mudhari'","Fi'il amar (perintah)","Fi'il nahi (larangan)"], kunci:2,
+ langkah:["اُكْتُبْ memerintah seseorang melakukan sesuatu.","Bentuk perintah disebut fi'il amar, diawali hamzah dan berakhir sukun."]},
+{id:28, topik:"Bentuk Fi'il", q:"<span class='ar'>لَا تَكْتُبْ</span> (jangan menulis) adalah …",
+ opts:["Fi'il amar","Fi'il nahi","Fi'il madhi","Isim"], kunci:1,
+ langkah:["Nahi adalah bentuk larangan yang diawali لَا.","Diikuti fi'il mudhari' (تَكْتُبُ) dengan akhir sukun."]},
+{id:29, topik:"Bentuk Fi'il", q:"<span class='ar'>يَكْتُبُ</span> (dia menulis / akan menulis) termasuk …",
+ opts:["Fi'il madhi","Fi'il mudhari'","Fi'il amar","Dhamir"], kunci:1,
+ langkah:["Mudhari' menyiratkan sekarang atau masa depan.","Diawali huruf يَ (huruf mudhara'ah) dan berakhir dammah."]},
+{id:30, topik:"Bentuk Fi'il", q:"Huruf awal yang menandakan fi'il mudhari' pada <span class='ar'>يَكْتُبُ</span> adalah …",
+ opts:["<span class='ar'>بَ</span>","<span class='ar'>يَ</span>","<span class='ar'>فَ</span>","<span class='ar'>مَ</span>"], kunci:1,
+ langkah:["Huruf mudhara'ah adalah أَ، يَ، تَ، نَ.","يَ adalah salah satunya; بَ، فَ، مَ bukan huruf mudhara'ah."]},
+{id:31, topik:"Bentuk Fi'il", q:"Bentuk amar (perintah) dari kata kerja <span class='ar'>كَتَبَ</span> adalah …",
+ opts:["<span class='ar'>يَكْتُبُ</span>","<span class='ar'>اُكْتُبْ</span>","<span class='ar'>كَتَبْتُ</span>","<span class='ar'>لَا تَكْتُبْ</span>"], kunci:1,
+ langkah:["Dari mudhari' يَكْتُبُ dibentuk amar dengan mengganti awalan menjadi hamzah dan mengakhiri sukun: اُكْتُبْ.","يَكْتُبُ tetap mudhari'; لَا تَكْتُبْ adalah nahi."]},
+/* ---- G. Angka & Jamak ---- */
+{id:32, topik:"Al-A'dad", q:"<span class='ar'>خَمْسَةٌ</span> artinya …",
+ opts:["Empat","Lima","Enam","Tujuh"], kunci:1,
+ langkah:["Urutan: ثَلَاثَةٌ 3، أَرْبَعَةٌ 4، خَمْسَةٌ 5، سِتَّةٌ 6.","Jadi خَمْسَةٌ = lima."]},
+{id:33, topik:"Jamak Kata Benda", q:"Jamak (bentuk banyak) dari <span class='ar'>كِتَابٌ</span> (buku) adalah …",
+ opts:["<span class='ar'>كُتُبٌ</span>","<span class='ar'>مَكْتَبٌ</span>","<span class='ar'>كَاتِبٌ</span>","<span class='ar'>دَفْتَرٌ</span>"], kunci:0,
+ langkah:["Jamak كِتَابٌ yang lazim adalah كُتُبٌ (buku-buku).","مَكْتَبٌ = meja/kantor; كَاتِبٌ = penulis; دَفْتَرٌ = buku tulis."]},
+{id:34, topik:"Jamak Kata Benda", q:"Jamak dari <span class='ar'>طَالِبٌ</span> (pelajar laki-laki) adalah …",
+ opts:["<span class='ar'>طُلَّابٌ</span>","<span class='ar'>مُعَلِّمٌ</span>","<span class='ar'>كِتَابٌ</span>","<span class='ar'>قَلَمٌ</span>"], kunci:0,
+ langkah:["طُلَّابٌ = para pelajar (jamak dari طَالِبٌ).","Pilihan lain adalah kata benda tunggal yang berbeda makna."]},
+/* ---- H. Mufradat & Qira'ah ---- */
+{id:35, topik:"Mufradat", q:"<span class='ar'>مُعَلِّمٌ</span> artinya …",
+ opts:["Murid","Guru (laki-laki)","Sekolah","Buku"], kunci:1,
+ langkah:["مُعَلِّمٌ = orang yang mengajar = guru.","Murid = طَالِبٌ/تِلْمِيذٌ; sekolah = مَدْرَسَةٌ; buku = كِتَابٌ."]},
+{id:36, topik:"Qira'ah", q:"Pada teks <span class='ar block'>يَذْهَبُ التِّلْمِيذُ إِلَى الْمَدْرَسَةِ صَبَاحًا</span>, kata <span class='ar'>صَبَاحًا</span> berarti …",
+ opts:["Sore hari","Malam hari","Pagi hari","Siang hari"], kunci:2,
+ langkah:["صَبَاحٌ = pagi; bentuk mansubnya صَبَاحًا sebagai keterangan waktu.","Lawan waktunya مَسَاءً = sore/malam hari."]}
+];
+
+/* ================= LOGIKA APLIKASI ================= */
+const STORE_KEY = "rbbahasaarab.v1";
+const $ = s => document.querySelector(s);
+
+let store = loadStore();
+function loadStore(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    return Object.assign({materiDone:{}, riwayat:[], dikuasai:{}, salahIds:[]}, raw);
+  }catch(e){ return {materiDone:{}, riwayat:[], dikuasai:{}, salahIds:[]}; }
+}
+function saveStore(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function gradeOf(n){
+  if(n>=85) return {label:"A — Sangat Baik", cls:"#0e7a5f"};
+  if(n>=70) return {label:"B — Baik", cls:"#2f8f4f"};
+  if(n>=55) return {label:"C — Cukup", cls:"#c07f16"};
+  if(n>=40) return {label:"D — Kurang", cls:"#b34237"};
+  return {label:"E — Perlu Banyak Latihan", cls:"#b34237"};
+}
+function fmtDate(iso){
+  try{ return new Date(iso).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}); }
+  catch(e){ return ""; }
+}
+
+/* ---------- Router ---------- */
+const views = ["beranda","materi","contoh","evaluasi","progres"];
+function go(route){
+  if(!views.includes(route)) route="beranda";
+  views.forEach(v=>$("#view-"+v).classList.toggle("active", v===route));
+  document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("active", b.dataset.route===route));
+  if(location.hash !== "#"+route) history.replaceState(null,"","#"+route);
+  renderRoute(route);
+  $("#mainNav").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderRoute(r){
+  if(r==="beranda") renderBeranda();
+  if(r==="materi") renderMateri();
+  if(r==="contoh") renderContoh();
+  if(r==="evaluasi") renderEvalSetup();
+  if(r==="progres") renderProgres();
+}
+
+/* ---------- Render blok materi ---------- */
+function renderBlocks(blocks){
+  return blocks.map(b=>{
+    if(b.p) return `<p>${b.p}</p>`;
+    if(b.h) return `<h4>${b.h}</h4>`;
+    if(b.note) return `<div class="note"><b>Catatan penting:</b> ${b.note}</div>`;
+    if(b.list) return `<ul>${b.list.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+    if(b.ol) return `<ol>${b.ol.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+    if(b.table){
+      const heads = b.table.heads.map((h,i)=>`<th style="width:${Math.floor(100/b.table.heads.length)}%">${h}</th>`).join("");
+      const rows = b.table.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${b.table.ar && b.table.ar.includes(i)?"ar-cell":""}" ${b.table.ar && b.table.ar.includes(i)?"dir='rtl'":""}>${c}</td>`).join("")}</tr>`).join("");
+      return `<div class="table-wrap"><table class="data-table"><colgroup>${b.table.heads.map(()=>`<col>`).join("")}</colgroup><thead><tr>${heads}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    return "";
+  }).join("");
+}
+
+/* ---------- Beranda ---------- */
+function renderBeranda(){
+  const sesi = store.riwayat.length;
+  const rata = sesi ? Math.round(store.riwayat.reduce((a,b)=>a+b.nilai,0)/sesi) : 0;
+  const tertinggi = sesi ? Math.max(...store.riwayat.map(r=>r.nilai)) : 0;
+  const materiCount = Object.keys(store.materiDone).length;
+  $("#berandaStats").innerHTML = `
+    <div class="stat-box"><div class="num">${materiCount}/${MATERI.length}</div><div class="lbl">Materi sudah dibaca</div></div>
+    <div class="stat-box"><div class="num">${sesi}</div><div class="lbl">Sesi evaluasi</div></div>
+    <div class="stat-box"><div class="num">${rata}</div><div class="lbl">Rata-rata nilai</div></div>
+    <div class="stat-box"><div class="num">${tertinggi}</div><div class="lbl">Nilai tertinggi</div></div>`;
+  $("#berandaMateriList").innerHTML = MATERI.map(m=>`
+    <div class="card feature-card">
+      <span class="chip">${m.bab}</span>
+      <h3 style="margin-top:8px">${m.judul}</h3>
+      <p>${m.ringkas}</p>
+      <button class="btn btn-sm" style="margin-top:10px" data-goto="materi">Buka Materi</button>
+    </div>`).join("");
+  document.querySelectorAll("#berandaMateriList [data-goto]").forEach(b=>b.addEventListener("click",()=>go("materi")));
+}
+
+/* ---------- Materi ---------- */
+function renderMateri(){
+  $("#materiList").innerHTML = MATERI.map(m=>{
+    const done = !!store.materiDone[m.id];
+    return `
+    <div class="card materi-item ${done?"done":""}" data-mid="${m.id}">
+      <button class="materi-head" data-mopen="${m.id}">
+        <div class="materi-num">${m.id}</div>
+        <div class="materi-head-txt">
+          <h3>${m.judul}</h3>
+          <p>${m.bab} · ${done?"Sudah dibaca":"Belum dibaca"}</p>
+        </div>
+        <svg class="materi-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="materi-body">
+        <h4>Tujuan pembelajaran</h4>
+        <ul>${m.tujuan.map(t=>`<li>${t}</li>`).join("")}</ul>
+        ${renderBlocks(m.blocks)}
+        <div class="materi-foot">
+          <button class="btn btn-sm ${done?"":"btn-primary"}" data-mdone="${m.id}">${done?"Tandai dibaca ulang":"Tandai sudah dipelajari"}</button>
+          ${done?'<span class="badge-done">Selesai dibaca. Progres tersimpan di perangkat ini.</span>':""}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+$("#materiList").addEventListener("click", e=>{
+  const head = e.target.closest("[data-mopen]");
+  if(head){ head.parentElement.classList.toggle("open"); return; }
+  const doneBtn = e.target.closest("[data-mdone]");
+  if(doneBtn){
+    const id = Number(doneBtn.dataset.mdone);
+    if(store.materiDone[id]) delete store.materiDone[id]; else store.materiDone[id]=Date.now();
+    saveStore(); renderMateri();
+    const item = document.querySelector(`[data-mid="${id}"]`); if(item) item.classList.add("open");
+  }
+});
+
+/* ---------- Contoh soal ---------- */
+function renderContoh(){
+  $("#contohList").innerHTML = CONTOH.map(c=>`
+  <div class="card contoh-item">
+    <span class="chip amber">${c.topik}</span>
+    <div class="soal-text">${c.q}</div>
+    <ul class="opsi-list">${c.opts.map((o,i)=>`<li><span class="k">${"ABCD"[i]}.</span>${o}</li>`).join("")}</ul>
+    <button class="btn btn-sm" data-copen="${c.id}">Lihat Pembahasan Bertahap</button>
+    <div class="steps" data-csteps="${c.id}" hidden>
+      <h4>Langkah penyelesaian</h4>
+      <ol>${c.langkah.map(s=>`<li>${s}</li>`).join("")}</ol>
+      <div class="jawaban-benar"><b>Jawaban benar: ${"ABCD"[c.kunci]}.</b> ${c.inti}</div>
+    </div>
+  </div>`).join("");
+}
+$("#contohList").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-copen]");
+  if(!btn) return;
+  const box = document.querySelector(`[data-csteps="${btn.dataset.copen}"]`);
+  box.hidden = !box.hidden;
+  btn.textContent = box.hidden ? "Lihat Pembahasan Bertahap" : "Tutup Pembahasan";
+});
+
+/* ---------- Evaluasi ---------- */
+let chosenCount = 10;
+let quiz = null;
+
+function renderEvalSetup(){
+  $("#evalSetup").hidden = false;
+  $("#evalRun").hidden = true;
+  $("#evalResult").hidden = true;
+  $("#evalSetup").innerHTML = `
+  <div class="card setup-card">
+    <h3 class="section-title" style="margin-top:0">Pilih Jumlah Soal</h3>
+    <p style="font-size:.88rem;color:var(--muted)">Bank soal berisi <b>${SOAL.length} soal</b>. Setiap sesi mengambil soal dan mengacak pilihan jawaban secara otomatis.</p>
+    <div class="choice-row">
+      ${[10,20,30].map(n=>`
+      <button class="choice-btn ${n===chosenCount?"selected":""}" data-n="${n}">
+        <div class="big">${n}</div><small>soal</small>
+      </button>`).join("")}
+    </div>
+    <button class="btn btn-primary" data-start style="width:100%;justify-content:center">Mulai Evaluasi</button>
+    ${store.salahIds.length?`
+    <div class="note" style="margin-top:16px">
+      <b>Perlu latihan ulang:</b> terdapat ${store.salahIds.length} soal yang pernah salah.
+      <button class="btn btn-sm btn-amber" data-retry style="margin-top:8px">Ulangi Soal yang Salah (${store.salahIds.length})</button>
+    </div>`:""}
+  </div>`;
+  document.querySelectorAll("#evalSetup [data-n]").forEach(b=>b.addEventListener("click",()=>{
+    chosenCount = Number(b.dataset.n); renderEvalSetup();
+  }));
+  document.querySelector("#evalSetup [data-start]").addEventListener("click",()=>{
+    const pool = shuffle(SOAL).slice(0, Math.min(chosenCount, SOAL.length));
+    startQuiz(pool, "acak");
+  });
+  const retryBtn = document.querySelector("#evalSetup [data-retry]");
+  if(retryBtn) retryBtn.addEventListener("click",()=>{
+    const pool = shuffle(SOAL.filter(s=>store.salahIds.includes(s.id)));
+    if(pool.length) startQuiz(pool, "ulang");
+  });
+}
+
+function startQuiz(questions, mode){
+  quiz = {
+    mode, current:0,
+    list: questions.map(q=>{
+      const pairs = q.opts.map((o,i)=>({o, correct:i===q.kunci}));
+      const sp = shuffle(pairs);
+      return {ref:q, opts:sp.map(p=>p.o), kunci:sp.findIndex(p=>p.correct), chosen:null};
+    })
+  };
+  $("#evalSetup").hidden = true;
+  $("#evalResult").hidden = true;
+  $("#evalRun").hidden = false;
+  renderQuiz();
+}
+
+function renderQuiz(){
+  const q = quiz.list[quiz.current];
+  const total = quiz.list.length;
+  const answered = quiz.list.filter(x=>x.chosen!==null).length;
+  $("#evalRun").innerHTML = `
+    <div class="quiz-top">
+      <div class="q-meta">${quiz.mode==="ulang"?"Latihan Ulang Soal Salah":"Evaluasi Acak"} · Soal ${quiz.current+1} dari ${total}</div>
+      <div class="q-meta">Terjawab: ${answered}/${total}</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${(answered/total*100)}%"></div></div>
+    <div class="card quiz-card" style="margin-top:14px">
+      <div class="q-text">${q.ref.q}</div>
+      <div class="q-opts">
+        ${q.opts.map((o,i)=>`
+        <button class="option-btn ${q.chosen===i?"selected":""}" data-opt="${i}">
+          <span class="key">${"ABCD"[i]}</span><span>${o}</span>
+        </button>`).join("")}
+      </div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" data-prev ${quiz.current===0?"disabled":""}>Sebelumnya</button>
+        ${quiz.current===total-1
+          ? `<button class="btn btn-primary" data-submit">Selesai &amp; Lihat Nilai</button>`
+          : `<button class="btn btn-primary" data-next">Selanjutnya</button>`}
+      </div>
+      <div class="nav-dots">
+        ${quiz.list.map((x,i)=>`<button class="${x.chosen!==null?"answered":""} ${i===quiz.current?"current":""}" data-dot="${i}">${i+1}</button>`).join("")}
+      </div>
+    </div>`;
+  $("#evalRun").querySelectorAll("[data-opt]").forEach(b=>b.addEventListener("click",()=>{
+    quiz.list[quiz.current].chosen = Number(b.dataset.opt);
+    renderQuiz();
+  }));
+  const prev = $("#evalRun [data-prev]"), next = $("#evalRun [data-next]"), submit = $("#evalRun [data-submit]");
+  if(prev) prev.addEventListener("click",()=>{ if(quiz.current>0){quiz.current--; renderQuiz();} });
+  if(next) next.addEventListener("click",()=>{ if(quiz.current<total-1){quiz.current++; renderQuiz();} });
+  if(submit) submit.addEventListener("click", submitQuiz);
+  $("#evalRun").querySelectorAll("[data-dot]").forEach(b=>b.addEventListener("click",()=>{
+    quiz.current = Number(b.dataset.dot); renderQuiz();
+  }));
+}
+
+function submitQuiz(){
+  const total = quiz.list.length;
+  const kosong = quiz.list.filter(x=>x.chosen===null).length;
+  if(kosong>0 && !confirm(`Masih ada ${kosong} soal yang belum dijawab. Tetap selesai dan lihat nilai?`)) return;
+
+  const results = quiz.list.map(x=>({ref:x.ref, opts:x.opts, chosen:x.chosen, kunci:x.kunci, benar:x.chosen===x.kunci}));
+  const benar = results.filter(r=>r.benar).length;
+  const nilai = Math.round(benar/total*100);
+
+  store.riwayat.push({t:new Date().toISOString(), mode:quiz.mode, jumlah:total, benar, salah:total-benar, nilai});
+  if(store.riwayat.length>30) store.riwayat = store.riwayat.slice(-30);
+  results.forEach(r=>{
+    if(r.benar){ store.dikuasai[r.ref.id]=true; store.salahIds = store.salahIds.filter(id=>id!==r.ref.id); }
+    else if(!store.dikuasai[r.ref.id] && !store.salahIds.includes(r.ref.id)) store.salahIds.push(r.ref.id);
+  });
+  saveStore();
+  renderResult(results, benar, total, nilai);
+}
+
+function renderResult(results, benar, total, nilai){
+  const kosong = results.filter(r=>r.chosen===null).length;
+  const salah = total-benar-kosong;
+  const g = gradeOf(nilai);
+  const C = 2*Math.PI*60;
+  $("#evalRun").hidden = true;
+  $("#evalResult").hidden = false;
+  $("#evalResult").innerHTML = `
+  <div class="card result-hero">
+    <div class="score-ring">
+      <svg width="150" height="150" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="60" fill="none" stroke="#e3dccb" stroke-width="11"/>
+        <circle cx="75" cy="75" r="60" fill="none" stroke="${g.cls}" stroke-width="11" stroke-linecap="round"
+          stroke-dasharray="${C}" stroke-dashoffset="${C*(1-nilai/100)}"/>
+      </svg>
+      <div class="score-num"><b>${nilai}</b><span>nilai</span></div>
+    </div>
+    <div class="grade-label" style="color:${g.cls}">${g.label}</div>
+    <div class="result-stats">
+      <div class="rs ok"><b>${benar}</b>Benar</div>
+      <div class="rs no"><b>${salah}</b>Salah</div>
+      <div class="rs blank"><b>${kosong}</b>Tidak dijawab</div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+      ${store.salahIds.length?`<button class="btn btn-amber" data-retry2>Ulangi Soal yang Salah (${store.salahIds.length})</button>`:""}
+      <button class="btn btn-primary" data-new>Evaluasi Baru</button>
+      <button class="btn" data-home>Ke Beranda</button>
+    </div>
+  </div>
+  <h3 class="section-title">Pembahasan Lengkap</h3>
+  ${results.map((r,i)=>`
+  <div class="card review-item">
+    <div class="review-head">
+      <span class="q-meta">Soal ${i+1}</span>
+      <span class="status-badge ${r.benar?"ok":(r.chosen===null?"blank":"no")}">${r.benar?"Benar":(r.chosen===null?"Tidak dijawab":"Salah")}</span>
+    </div>
+    <div class="review-q">${r.ref.q}</div>
+    <ul class="review-opts">
+      ${r.opts.map((o,oi)=>{
+        let cls="", tag="";
+        if(oi===r.kunci){ cls="correct"; tag="<span class='tag'>KUNCI</span>"; }
+        else if(oi===r.chosen){ cls="wrong"; tag="<span class='tag'>Pilihan Anda</span>"; }
+        return `<li class="${cls}">${tag}<span class="k">${"ABCD"[oi]}.</span> ${o}</li>`;
+      }).join("")}
+    </ul>
+    <div class="review-pemb"><b>Pembahasan:</b>
+      <ol style="margin-left:20px;margin-top:6px">${r.ref.langkah.map(s=>`<li>${s}</li>`).join("")}</ol>
+    </div>
+  </div>`).join("")}`;
+  const retry2 = document.querySelector("#evalResult [data-retry2]");
+  if(retry2) retry2.addEventListener("click",()=>{
+    const pool = shuffle(SOAL.filter(s=>store.salahIds.includes(s.id)));
+    if(pool.length) startQuiz(pool, "ulang");
+  });
+  document.querySelector("#evalResult [data-new]").addEventListener("click", renderEvalSetup);
+  document.querySelector("#evalResult [data-home]").addEventListener("click",()=>go("beranda"));
+}
+
+/* ---------- Progres ---------- */
+function renderProgres(){
+  const sesi = store.riwayat.length;
+  const rata = sesi ? Math.round(store.riwayat.reduce((a,b)=>a+b.nilai,0)/sesi) : 0;
+  const tertinggi = sesi ? Math.max(...store.riwayat.map(r=>r.nilai)) : 0;
+  const materiCount = Object.keys(store.materiDone).length;
+  const dikuasaiCount = Object.keys(store.dikuasai).length;
+
+  const history = store.riwayat.slice().reverse();
+  $("#progresContent").innerHTML = `
+  <div class="stat-row">
+    <div class="stat-box"><div class="num">${sesi}</div><div class="lbl">Sesi evaluasi</div></div>
+    <div class="stat-box"><div class="num">${rata}</div><div class="lbl">Rata-rata nilai</div></div>
+    <div class="stat-box"><div class="num">${tertinggi}</div><div class="lbl">Nilai tertinggi</div></div>
+    <div class="stat-box"><div class="num">${dikuasaiCount}/${SOAL.length}</div><div class="lbl">Soal dikuasai</div></div>
+  </div>
+
+  <h3 class="section-title">Riwayat Nilai</h3>
+  ${history.length? history.map(h=>`
+    <div class="history-bar">
+      <div class="hb-top"><span>${fmtDate(h.t)} · ${h.mode==="ulang"?"Latihan ulang":"Evaluasi acak"} · ${h.jumlah} soal</span><b>${h.nilai}</b></div>
+      <div class="hb-track"><div class="hb-fill" style="width:${h.nilai}%"></div></div>
+    </div>`).join("")
+  : `<div class="empty-note">Belum ada riwayat. Kerjakan evaluasi pertama Anda dari menu <b>Evaluasi</b>.</div>`}
+
+  <h3 class="section-title">Materi yang Sudah Dibaca (${materiCount}/${MATERI.length})</h3>
+  <ul class="materi-check card">
+    ${MATERI.map(m=>`<li><span class="tick">${store.materiDone[m.id]?"✓":"·"}</span><span><b>${m.bab}.</b> ${m.judul}${store.materiDone[m.id]?" — <span style='color:var(--green);font-weight:700'>selesai</span>":""}</span></li>`).join("")}
+  </ul>
+
+  <h3 class="section-title">Data Tersimpan</h3>
+  <p style="font-size:.86rem;color:var(--muted);margin-bottom:10px">Seluruh data (materi dibaca, riwayat nilai, dan daftar soal yang perlu diulang) disimpan otomatis di browser perangkat ini dan tidak dikirim ke server mana pun.</p>
+  <button class="btn btn-danger" data-reset>Kosongkan Semua Progres</button>`;
+  document.querySelector("[data-reset]").addEventListener("click",()=>{
+    if(confirm("Yakin menghapus seluruh progres (riwayat nilai dan materi yang sudah dibaca) di perangkat ini?")){
+      store = {materiDone:{}, riwayat:[], dikuasai:{}, salahIds:[]};
+      saveStore(); renderProgres();
+    }
+  });
+}
+
+/* ---------- Inisialisasi ---------- */
+$("#navToggle").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));
+document.querySelectorAll("#mainNav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.route)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.goto)));
+window.addEventListener("hashchange",()=>go(location.hash.replace("#","")||"beranda"));
+go(location.hash.replace("#","")||"beranda");
+</script>
+</body>
+</html>
